@@ -71,13 +71,8 @@ static int	handle_format(char format, va_list *args)
 
 static int	read_one(const char *format, int i, va_list *args, int *ret)
 {
-	if (format[i] == '%')
+	if (format[i] == '%' && format[i + 1])
 	{
-		if (format[i + 1] == '\0')
-		{
-			*ret = -1;
-			return (i + 1);
-		}
 		*ret = handle_format(format[i + 1], args);
 		return (i + 2);
 	}
@@ -94,8 +89,9 @@ int	ft_printf(const char *format, ...)
 	int		count;
 	int		ret;
 
-	if (!format)
+	if (!format || write(1,"",1) == -1)
 		return (-1);
+	
 	i = 0;
 	count = 0;
 	va_start(args, format);
