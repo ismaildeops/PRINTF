@@ -89,9 +89,9 @@ int	ft_printf(const char *format, ...)
 	int		count;
 	int		ret;
 
-	if (!format || write(1,"",1) == -1)
+	if (!format || write(1, "", 0) == -1)
 		return (-1);
-	
+
 	i = 0;
 	count = 0;
 	va_start(args, format);
